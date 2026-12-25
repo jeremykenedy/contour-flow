@@ -1,36 +1,32 @@
+#ifdef GL_OES_standard_derivatives
+#extension GL_OES_standard_derivatives : enable
+#endif
 precision highp float;
-const float MIN_SLOPE=0.0000001;
-const float FLAT_SLOPE=0.000003;
-uniform float uPhase, uLevels, uWeight, uLight;
+uniform float uLevels, uWeight;
 uniform vec2 uPixel;
-uniform vec3 uLow, uHigh, uInk;
 varying highp vec4 vField;
-
-float contourBand(float distance,float footprint,float innerPixels,float outerPixels) {
-    float pixelDistance=distance/max(footprint,MIN_SLOPE);
-    float visibility=smoothstep(MIN_SLOPE,FLAT_SLOPE,footprint);
-    return (1.-smoothstep(innerPixels,outerPixels,pixelDistance))*visibility;
-}
+varying highp vec2 vUV;
+varying mediump vec3 vBody, vEdge, vReflection;
 
 void main() {
-    vec2 uv=gl_FragCoord.xy*uPixel;
-    vec2 size=vec2(4.1,4.1*uPixel.x/uPixel.y);
-    float t=uPhase;
-    // This gradient correction exactly reconstructs a quadratic field between vertices.
+    vec2 uv=vUV;
     float value=vField.x+.5*(dot(vField.yz,uv)-vField.w);
-    vec3 h=vec3(value,0.,0.);
-    vec2 gradient=vField.yz/size;
-    vec3 normal=normalize(vec3(-gradient*2.8,1.));
-    float diffuse=.38+.62*max(0.,dot(normal,normalize(vec3(-.55,.65,1.))));
-    vec3 color=mix(uLow,uHigh,smoothstep(.22,.84,h.x))*diffuse;
-    // The full-resolution line footprint keeps the original analytic gradient.
-    float footprint=length(gradient*size*uPixel);
-    float distance=abs(fract(h.x*uLevels+.5)-.5)/uLevels;
-    float contour=contourBand(distance,footprint,uWeight,uWeight+.8);
-    float halo=contourBand(distance,footprint,uWeight+1.,uWeight+6.);
-    float accent=.65+.35*sin(h.x*8.0+t);
-    color+=uInk*halo*.055;
-    color=mix(color,uInk*(.70+.22*accent),contour*.87);
-    float vignette=1.-.28*dot(uv-.5,uv-.5);
-    gl_FragColor=vec4(clamp(color*uLight*vignette,0.,1.),1.);
+    // Narrow lit crests and a shadowed lip give each stratum a beveled edge.
+    float level=value*uLevels;
+#ifdef GL_OES_standard_derivatives
+    float pixel=length(vec2(dFdx(level),dFdy(level)));
+#else
+    float pixel=length(vField.yz*uPixel)*uLevels*2.;
+#endif
+    float band=fract(level+.5)-.5;
+    float width=min(.18,pixel*(.33+.35*uWeight));
+    float aa=max(pixel*.72,.0002);
+    float edge=1.-smoothstep(width,width+aa,abs(band));
+    float shade=smoothstep(-.32,.0,band)*(1.-smoothstep(-.03,.07,band));
+    float seam=1.-smoothstep(.0,.14+aa,abs(band));
+    float visible=smoothstep(.0002,.004,pixel)*(1.-smoothstep(.16,.55,pixel));
+
+    mediump vec3 color=vBody*(.90-.47*shade*visible)+vReflection;
+    color+=vEdge*visible*(edge+.20*seam);
+    gl_FragColor=vec4(color,1.);
 }

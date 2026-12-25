@@ -27,9 +27,12 @@ public final class GLES20 {
     private static final Map<Integer, String> shaderText = new HashMap<>();
     private static final Map<Integer, List<Integer>> attached = new HashMap<>();
     private static final Map<Integer, String> uniforms = new HashMap<>();
+    public static final int GL_DEPTH_BUFFER_BIT = 256;
+    private static boolean hasDepth, cleared;
     private static int next;
 
     public static void reset(int bits) {
+        hasDepth = cleared = false;
         precision = bits;
         arrayDrawCount = indexDrawCount = uploads = 0;
         rejectMeshCompile = rejectMeshLink = false;
@@ -107,7 +110,17 @@ public final class GLES20 {
         value[start] = precision;
     }
 
-    public static void glDisable(int what) {}
+    public static void glEnable(int what) {
+        if (what == GL_DEPTH_TEST) hasDepth = true;
+    }
+
+    public static void glDisable(int what) {
+        if (what == GL_DEPTH_TEST) hasDepth = false;
+    }
+
+    public static void glClear(int mask) {
+        cleared = (mask & GL_DEPTH_BUFFER_BIT) != 0;
+    }
 
     public static void glGenBuffers(int count, int[] buffers, int start) {
         for (int i = 0; i < count; i++) buffers[start + i] = next++;
@@ -150,6 +163,9 @@ public final class GLES20 {
     }
 
     public static void glDrawElements(int type, int count, int indexType, int offset) {
+        if (!hasDepth || !cleared)
+            throw new AssertionError("Old ridges can occlude the next frame");
+        cleared = false;
         indexDrawCount = count;
     }
 }

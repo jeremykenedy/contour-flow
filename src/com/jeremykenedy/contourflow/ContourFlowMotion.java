@@ -4,7 +4,7 @@ package com.jeremykenedy.contourflow;
 final class ContourFlowMotion {
     private boolean running;
     private long previous;
-    private double seconds;
+    private double phase;
 
     boolean start() {
         if (running) return false;
@@ -21,11 +21,12 @@ final class ContourFlowMotion {
     float advance(long nanos, int speed) {
         if (running) {
             if (previous != 0) {
-                seconds += Math.max(0, Math.min(.1, (nanos - previous) / 1_000_000_000.0));
+                double delta = Math.max(0, Math.min(.1, (nanos - previous) / 1_000_000_000.0));
+                double rate = .1 + .04 * (ContourFlowOptions.clamp(speed, 1, 5) - 1);
+                phase = (phase + delta * rate) % (Math.PI * 2);
             }
             previous = nanos;
         }
-        double rate = .1 + .04 * (ContourFlowOptions.clamp(speed, 1, 5) - 1);
-        return (float) ((seconds * rate) % (Math.PI * 2));
+        return (float) phase;
     }
 }

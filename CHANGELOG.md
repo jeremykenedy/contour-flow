@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Raise the three terrain fields into a moving 3D surface with illuminated contours.
+- Keep the current view when speed changes and refresh the system preview.
+- See the [upgrade guide](docs/RELEASE_NOTES_1.2.0.md).
+
 ## 1.1.0
 
 - Replace the nearly still Canvas scene with continuously evolving native GLES relief and analytic contour antialiasing.

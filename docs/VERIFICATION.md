@@ -1,5 +1,13 @@
 # Verification
 
+## 1.2.0, code 7
+
+Two idle captures taken 20 seconds apart on a Google TV API 34 emulator show the default scene moving. The OS reported the Contour Flow Dream with `isPreview=false`. Preview, settings and credits were also checked.
+
+On an API 28 Fire TV the 1920 x 1080 Preview used the 256 by 144 mesh. Two SurfaceFlinger windows with 126 and 125 valid presentation timestamps gave 34.2 and 34.1 FPS. These samples cover one randomized session. Three in-place Fire TV updates preserved the selected Dream, screen and sleep timers and saved options. The installed APK hashes matched the signed build. Native 4K and sustained thermals remain unverified.
+
+## Local checks
+
 Run the required local checks before release:
 
 ```bash

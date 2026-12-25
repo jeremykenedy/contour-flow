@@ -34,15 +34,15 @@
 
 ## Overview
 
-Contour Flow is an original Android DreamService that animates layered topographic lines over gently moving terrain fields. Its softly shifting relief creates a living map-like scene without labels, borders, or symbols.
+Watch light travel over a changing 3D landscape. Choose ridges, basins or a coastline and adjust the pace, palette and contour lines with your TV remote.
 
 Show some love by starring this repository on GitHub.
 
 ## Screenshots
 
-The release is shown below in an unmodified code 6 normal-idle Dream capture on an API 34 Google TV emulator at 1920 x 1080. See [the gallery and provenance](docs/ARTWORK.md) for current settings, credits and separately labelled Fire TV captures.
+This is Contour Flow 1.2.0 running in Preview on a 1080p Fire TV. See [the gallery](docs/ARTWORK.md) for idle motion, palettes and settings.
 
-<p align="center"><a href="art/screenshots/contour-dream-code6-api34.png"><img src="art/screenshots/contour-dream-code6-api34.png" alt="Code 6 Abyss contour ridges during a normal-idle Dream on API 34" width="800"></a></p>
+<p align="center"><a href="art/screenshots/contour-preview-code7-fire-tv-1920.png"><img src="art/screenshots/contour-preview-code7-fire-tv-1920.png" alt="Light along the contours of a turquoise basin on Fire TV" width="800"></a></p>
 
 ## Features and settings
 
@@ -103,8 +103,8 @@ Contour Flow requests no Internet permission and makes no runtime network reques
 
 | Target | Verified behavior | Limit |
 |---|---|---|
-| Android TV emulator, API 34, 1920 x 1080 | Code 6 normal-idle Dream, visible motion, preview, settings and offline credits | Emulator results do not establish hardware pacing |
-| Fire TV, API 30, 1920 x 1080 | Candidate 5 native surface and three quiet presentation windows around 32.8 FPS | Physical Contour normal-idle startup and sustained thermals remain unverified |
+| Android TV emulator, API 34, 1920 x 1080 | Code 7 normal-idle Dream, visible motion, preview, settings and offline credits | Emulator results do not establish hardware pacing |
+| Fire TV, API 28, 1920 x 1080 | Code 7 full-screen Preview at about 34 FPS in two samples | Short samples only |
 | Other Android TV and Google TV hardware | Not yet verified | See [verification](docs/VERIFICATION.md) |
 | Native 4K | Not verified | The app uses the surface Android provides |
 
@@ -129,6 +129,7 @@ The signed build creates a unique local signing key under `~/.android/`. Keep it
 - [Animation development and measured limits](docs/ANIMATION_REWORK.md)
 - [Privacy](docs/PRIVACY.md)
 - [Release process](docs/RELEASING.md)
+- [1.2.0 release notes](docs/RELEASE_NOTES_1.2.0.md)
 - [1.1.0 release notes](docs/RELEASE_NOTES_1.1.0.md)
 - [Settings provider](docs/SETTINGS_PROVIDER.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)

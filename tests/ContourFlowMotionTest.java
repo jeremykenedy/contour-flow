@@ -22,14 +22,14 @@ public final class ContourFlowMotionTest {
         close(.198f, motion.advance(39_000_000_000L, 3));
         // A long scheduling stall is bounded; it cannot jump the landscape on return.
         close(.216f, motion.advance(60_000_000_000L, 3));
-        float slow = motion.advance(60_000_000_000L, 1);
-        float fast = motion.advance(60_000_000_000L, 5);
-        if (!(fast > slow * 2)) throw new AssertionError("Speed control is ineffective");
-        close(slow, motion.advance(60_000_000_000L, -1));
-        close(fast, motion.advance(60_000_000_000L, 9));
+        // A speed change affects only future movement.
+        close(.216f, motion.advance(60_000_000_000L, 1));
+        close(.216f, motion.advance(60_000_000_000L, 5));
+        close(.226f, motion.advance(60_100_000_000L, -1));
+        close(.252f, motion.advance(60_200_000_000L, 9));
         // Phase stays precise through long-running scenes; the shader uses periodic harmonics.
         for (int tick = 1; tick <= 4000; tick++) {
-            float value = motion.advance(60_000_000_000L + tick * 100_000_000L, 3);
+            float value = motion.advance(60_200_000_000L + tick * 100_000_000L, 3);
             if (!(value >= 0 && value < Math.PI * 2))
                 throw new AssertionError("Phase left periodic bounds");
         }

@@ -137,7 +137,8 @@ final class ContourFlowRenderer implements GLSurfaceView.Renderer {
         high = GLES20.glGetUniformLocation(program, "uHigh");
         ink = GLES20.glGetUniformLocation(program, "uInk");
         light = GLES20.glGetUniformLocation(program, "uLight");
-        GLES20.glDisable(GLES20.GL_DEPTH_TEST);
+        if (fieldMesh) GLES20.glEnable(GLES20.GL_DEPTH_TEST);
+        else GLES20.glDisable(GLES20.GL_DEPTH_TEST);
         GLES20.glDisable(GLES20.GL_BLEND);
         if (fieldMesh) {
             if (mesh == null) mesh = new ContourFlowMesh();
@@ -165,7 +166,7 @@ final class ContourFlowRenderer implements GLSurfaceView.Renderer {
         Log.i(
                 "ContourFlow",
                 "Field rendering: "
-                        + (fieldMesh ? "256x144 gradient mesh" : "original fragment fallback")
+                        + (fieldMesh ? "256x144 relief mesh" : "original fragment fallback")
                         + "; fragment precision "
                         + precision[0]);
     }
@@ -187,10 +188,11 @@ final class ContourFlowRenderer implements GLSurfaceView.Renderer {
             lightingMinute = minute;
         }
         boolean dark = current.lighting == 2 || (current.lighting == 0 && night);
+        if (fieldMesh) GLES20.glClear(GLES20.GL_DEPTH_BUFFER_BIT);
         GLES20.glUseProgram(program);
         GLES20.glUniform1f(phaseLocation, phase);
         GLES20.glUniform1f(shape, current.relief);
-        GLES20.glUniform1f(levels, 8 + current.density * 3);
+        GLES20.glUniform1f(levels, fieldMesh ? 18 + current.density * 8 : 8 + current.density * 3);
         GLES20.glUniform1f(weight, .65f + current.weight * .42f);
         GLES20.glUniform2f(pixel, 1f / width, 1f / height);
         GLES20.glUniform3fv(low, 1, LOW[current.palette], 0);

@@ -15,7 +15,7 @@ final class ContourFlowSceneView extends GLSurfaceView implements Choreographer.
         super(context);
         this.options = options;
         setEGLContextClientVersion(2);
-        setEGLConfigChooser(8, 8, 8, 0, 0, 0);
+        setEGLConfigChooser(8, 8, 8, 0, 16, 0);
         scene = new ContourFlowRenderer(context, options);
         setRenderer(scene);
         setRenderMode(RENDERMODE_WHEN_DIRTY);
